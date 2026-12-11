@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon horaire</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>📅 Mon horaire</h1>
+            <p>Mon emploi du temps scolaire</p>
+        </header>
+
+        <main>
+            <h2>Ma semaine de cours</h2>
+            <p>Voici mon horaire du lundi au vendredi.</p>
+
+            <div class="tableau-defilement">
+                <table class="tableau-horaire" id="mon-horaire">
+                    <thead>
+                        <tr>
+                            <th>Période</th>
+                            <th>Lundi</th>
+                            <th>Mardi</th>
+                            <th>Mercredi</th>
+                            <th>Jeudi</th>
+                            <th>Vendredi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Période 1</th>
+                            <td><select>
+                            <option>Choisir une matière</option>
+                            <option>Mathématiques</option>
+                            <option>Français</option>
+                            <option>Anglais</option>
+                            <option>Géographie</option>
+                            <option>Éducation physique</option>
+                            <option>CMC</option>
+                            <option>Chimie</option>
+                            <option>Physique</option>
+                            <option>Biologie</option>
+                            <option>EDF</option>
+                            <option>Art dramatique</option>
+                            <option>Musique</option>
+                            <option>Autre</option>
+                            <option value="Autre">Autre</option>
+                           </select></td><td>À compléter</td>
+                            <td>À compléter</td><td>À compléter</td>
+                            <td>À compléter</td>
+                        </tr>
+                        <tr>
+                            <th>Période 2</th>
+                            <td>À compléter</td><td>À compléter</td>
+                            <td>À compléter</td><td>À compléter</td>
+                            <td>À compléter</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Période 3</th>
+                            <td>À compléter</td><td>À compléter</td>
+                            <td>À compléter</td><td>À compléter</td>
+                            <td>À compléter</td>
+                        </tr>
+                        <tr>
+                            <th>Période 4</th>
+                            <td>À compléter</td><td>À compléter</td>
+                            <td>À compléter</td><td>À compléter</td>
+                            <td>À compléter</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="index.html" class="retour">
+                ← Retour à l'accueil
+            </a>
+        </main>
+    </div>
+<script>
+const matieres = [
+    "Mathématiques",
+    "Français",
+    "Anglais",
+    "Géographie",
+    "Éducation physique",
+    "CMC",
+    "Chimie",
+    "Physique",
+    "Biologie",
+    "EDF",
+    "Art dramatique",
+    "Musique",
+    "Autre"
+];
+
+const cases = document.querySelectorAll(
+    "#mon-horaire td"
+);
+
+
+
+cases.forEach(cellule => {
+    const liste = document.createElement("select");
+
+    liste.innerHTML =
+        '<option value="">Choisir une matière</option>' +
+        matieres.map(matiere =>
+            `<option value="${matiere}">${matiere}</option>`
+        ).join("");
+
+    cellule.innerHTML = "";
+    cellule.appendChild(liste);
+});
+</script>
+
+<script>
+document.querySelectorAll("#mon-horaire select").forEach(select => {
+
+    select.addEventListener("change", function() {
+
+        if (this.value === "Autre") {
+
+            const nouvelleMatiere = prompt(
+                "Écris le nom de ta nouvelle matière :"
+            );
+
+            if (nouvelleMatiere && nouvelleMatiere.trim() !== "") {
+
+                const nom = nouvelleMatiere.trim();
+
+                const option = document.createElement("option");
+                option.value = nom;
+                option.textContent = nom;
+
+                const optionAutre = [...this.options].find(
+                    o => o.value === "Autre"
+                );
+
+                this.insertBefore(option, optionAutre);
+
+                this.value = nom;
+
+            } else {
+                this.selectedIndex = 0;
+            }
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

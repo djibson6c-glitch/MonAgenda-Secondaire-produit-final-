@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes devoirs</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f5ff;
+            padding: 20px;
+            margin: 0;
+        }
+
+        h1 {
+            color: #1e40af;
+            text-align: center;
+        }
+
+        .ajout {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .jour {
+            background: white;
+            padding: 15px;
+            margin: 12px auto;
+            border-radius: 10px;
+            max-width: 600px;
+        }
+
+        .tache {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        .bouton-reset {
+    background-color: #dc2626;
+    margin-top: 10px;
+}
+
+.bouton-reset:hover {
+    background-color: #b91c1c;
+}
+.bouton-reset {
+    background-color: #dc2626;
+    margin-top: 10px;
+}
+
+.bouton-reset:hover {
+    background-color: #b91c1c;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <h1>📚 Mon plan d'action de la semaine</h1>
+
+    <div class="ajout">
+
+<a href="index.html" class="retour-accueil">
+    ← Retour à l'accueil
+</a>
+
+        <h2>Ajouter une tâche</h2>
+     <button onclick="reinitialiserTaches()" class="bouton-reset">
+     Réinitialiser mes devoirs
+     </button>         
+        <input id="tache" type="text"
+            placeholder="Que dois-tu faire ?">
+
+        <select id="jour">
+            <option>Lundi</option>
+            <option>Mardi</option>
+            <option>Mercredi</option>
+            <option>Jeudi</option>
+            <option>Vendredi</option>
+            <option>Samedi</option>
+            <option>Dimanche</option>
+        </select>
+
+        <input id="date" type="date">
+
+        <button onclick="ajouterTache()">
+            Ajouter
+        </button>
+    </div>
+
+    <div id="semaine"></div>
+
+    <script>
+        const jours = [
+            "Lundi", "Mardi", "Mercredi",
+            "Jeudi", "Vendredi", "Samedi", "Dimanche"
+        ];
+
+        let taches = JSON.parse(
+            localStorage.getItem("mesTaches") || "[]"
+        );
+
+        function afficherTaches() {
+            const semaine = document.getElementById("semaine");
+            semaine.innerHTML = "";
+
+            jours.forEach(jour => {
+                semaine.innerHTML += `
+                    <div class="jour">
+                        <h2>${jour}</h2>
+                        <div id="liste-${jour}"></div>
+                    </div>
+                `;
+
+                const liste = document.getElementById("liste-" + jour);
+
+                taches.forEach((tache, index) => {
+                    if (tache.jour === jour) {
+                        liste.innerHTML += `
+                            <div class="tache">
+                                <input type="checkbox"
+                                    style="width:auto"
+                                    ${tache.faite ? "checked" : ""}
+                                    onchange="cocherTache(${index})">
+                                ${tache.nom}
+                                ${tache.date ? " — " + tache.date : ""}
+                            </div>
+                        `;
+                    }
+                });
+            });
+        }
+
+        function ajouterTache() {
+            const nom = document.getElementById("tache").value;
+            const jour = document.getElementById("jour").value;
+            const date = document.getElementById("date").value;
+
+            if (nom.trim() === "") {
+                alert("Écris d'abord une tâche !");
+                return;
+            }
+
+            taches.push({
+                nom: nom,
+                jour: jour,
+                date: date,
+                faite: false
+            });
+
+            sauvegarder();
+            document.getElementById("tache").value = "";
+            document.getElementById("date").value = "";
+            afficherTaches();
+        }
+
+        function cocherTache(index) {
+            taches[index].faite = !taches[index].faite;
+            sauvegarder();
+            afficherTaches();
+        }
+
+        function sauvegarder() {
+            localStorage.setItem("mesTaches", JSON.stringify(taches));
+        }
+
+        afficherTaches();
+        function reinitialiserTaches() {
+    if (confirm("Veux-tu vraiment supprimer tous tes devoirs ?")) {
+        taches = [];
+        sauvegarder();
+        afficherTaches();
+    }
+}
+    </script>
+
+</body>
+</html>
+
